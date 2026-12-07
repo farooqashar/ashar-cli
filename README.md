@@ -4,6 +4,8 @@
 
 My personal command-line tool.
 
+## Installation
+
 ```bash
 pip install git+https://github.com/farooqashar/ashar-cli
 # or: uv tool install git+https://github.com/farooqashar/ashar-cli

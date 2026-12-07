@@ -27,8 +27,9 @@ def tui() -> None:
         from ashar_cli.tui import AsharApp
     except ImportError:
         typer.echo(
-            'The TUI needs an extra: pip install "ashar-cli[tui]"'
-            ' (or: uv tool install "ashar-cli[tui]" / pipx install "ashar-cli[tui]")',
+            'The TUI needs an extra. Install it from GitHub:\n'
+            '  pip install "ashar-cli[tui] @ git+https://github.com/farooqashar/ashar-cli"\n'
+            'For uv tool or pipx, see https://github.com/farooqashar/ashar-cli#installation',
             err=True,
         )
         raise typer.Exit(1) from None
