@@ -5,9 +5,8 @@ from __future__ import annotations
 import typer
 
 from ashar_cli import __version__
-from ashar_cli.commands.commute import commute
+from ashar_cli.commands.commute import commute, resolve_route
 from ashar_cli.commands.trip import trip
-from ashar_cli.config import load_config
 
 app = typer.Typer(
     help="Ashar Farooq's personal CLI.",
@@ -22,7 +21,7 @@ app.command()(trip)
 @app.command()
 def tui() -> None:
     """Commute and trip links in a small terminal UI."""
-    load_config()
+    resolve_route(None, None, home=False)  # fail cleanly on a bad config before the UI starts
     try:
         from ashar_cli.tui import AsharApp
     except ImportError:
