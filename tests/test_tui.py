@@ -103,6 +103,18 @@ def test_tui_command_malformed_config_is_one_line_error(cfg, monkeypatch):
     assert "Traceback" not in result.output
 
 
+def test_tui_command_non_string_saved_place_is_one_line_error(cfg, monkeypatch):
+    ran = []
+    monkeypatch.setattr(AsharApp, "run", lambda self: ran.append(self))
+    cfg.parent.mkdir(parents=True)
+    cfg.write_text('[commute]\nfrom = 5\nto = "B"\n')
+    result = runner.invoke(app, ["tui"])
+    assert result.exit_code == 1
+    assert f"Error: commute.from in {cfg} must be a string." in result.output
+    assert "Traceback" not in result.output
+    assert not ran
+
+
 def test_tui_command_without_extra(cfg, monkeypatch):
     # Block textual and its already-imported submodules, as if it were not installed.
     for name in [m for m in sys.modules if m == "textual" or m.startswith("textual.")]:

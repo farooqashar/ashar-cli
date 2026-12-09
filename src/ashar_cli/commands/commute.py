@@ -25,10 +25,18 @@ def setup_hint() -> str:
     )
 
 
+def saved_place(cfg: dict, key: str) -> str | None:
+    """A saved commute.from/to, which must be a string if it is set at all."""
+    value = cfg.get(key)
+    if value is not None and not isinstance(value, str):
+        raise SystemExit(f"Error: commute.{key} in {config_path()} must be a string.")
+    return value
+
+
 def resolve_route(frm: str | None, to: str | None, home: bool) -> tuple[str, str] | None:
     """The route to show: explicit --from/--to, else the saved one, flipped for --home."""
     cfg = load_section("commute")
-    origin, dest = frm or cfg.get("from"), to or cfg.get("to")
+    origin, dest = frm or saved_place(cfg, "from"), to or saved_place(cfg, "to")
     if not origin or not dest:
         return None
     return (dest, origin) if home else (origin, dest)

@@ -6,6 +6,7 @@ import pytest
 from typer.testing import CliRunner
 
 import ashar_cli
+from ashar_cli.config import load_section
 from ashar_cli.main import app
 
 runner = CliRunner()
@@ -97,6 +98,35 @@ def test_commute_non_table_config_is_one_line_error(cfg, args):
     assert f"[commute] in {cfg} must be a table." in result.output
     assert "Traceback" not in result.output
     assert cfg.read_text() == 'commute = "x"\n'
+
+
+@pytest.mark.parametrize(
+    ("key", "toml"),
+    [
+        ("from", 'from = 5\nto = "B"'),
+        ("from", 'from = 0\nto = "B"'),
+        ("from", 'from = ["A"]\nto = "B"'),
+        ("from", 'from = {x = 1}\nto = "B"'),
+        ("from", 'from = 1979-05-27\nto = "B"'),
+        ("to", 'from = "A"\nto = true'),
+    ],
+)
+@pytest.mark.parametrize("args", [[], ["--home"]])
+def test_commute_non_string_saved_place_is_one_line_error(cfg, key, toml, args):
+    cfg.parent.mkdir(parents=True)
+    cfg.write_text(f"[commute]\n{toml}\n")
+    result = runner.invoke(app, ["commute", *args])
+    assert result.exit_code == 1
+    assert f"Error: commute.{key} in {cfg} must be a string." in result.output
+    assert "Traceback" not in result.output
+
+
+def test_commute_flags_override_and_replace_a_bad_saved_place(cfg):
+    cfg.parent.mkdir(parents=True)
+    cfg.write_text("[commute]\nfrom = 5\nto = true\n")
+    result = runner.invoke(app, ["commute", "--from", "A", "--to", "B", "--save"])
+    assert result.exit_code == 0
+    assert load_section("commute") == {"from": "A", "to": "B"}
 
 
 def test_commute_open(cfg, opened):
