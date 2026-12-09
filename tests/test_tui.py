@@ -110,5 +110,8 @@ def test_tui_command_without_extra(cfg, monkeypatch):
     monkeypatch.delitem(sys.modules, "ashar_cli.tui")
     result = runner.invoke(app, ["tui"])
     assert result.exit_code == 1
-    assert 'pip install "ashar-cli[tui]"' in result.output
+    spec = '"ashar-cli[tui] @ git+https://github.com/farooqashar/ashar-cli"'
+    assert f"pip install {spec}" in result.output
+    assert f"uv tool install {spec}" in result.output
+    assert f"pipx install --force {spec}" in result.output
     assert "Traceback" not in result.output
