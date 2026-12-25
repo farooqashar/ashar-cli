@@ -1,3 +1,4 @@
+import pytest
 from typer.testing import CliRunner
 
 from ashar_cli.commands.trip import trip_links
@@ -61,3 +62,19 @@ def test_trip_names_are_shown_literally_not_as_markup(opened):
     result = runner.invoke(app, ["trip", "x [/]", "--from", "New York [penn]"], terminal_width=200)
     assert result.exit_code == 0, result.output
     assert "New York [penn] → X [/]" in result.output
+
+
+def test_trip_links_are_not_wrapped_in_a_narrow_terminal(monkeypatch):
+    monkeypatch.setattr("ashar_cli.commands.trip.console.width", 40, raising=False)
+    result = runner.invoke(app, ["trip", "boston"])
+    assert result.exit_code == 0, result.output
+    for url in trip_links("New York", "Boston").values():
+        assert url in result.output
+
+
+@pytest.mark.parametrize("args", [["trip", ""], ["trip", "  "], ["trip", "boston", "--from", " "]])
+def test_trip_rejects_empty_places(args, opened):
+    result = runner.invoke(app, [*args, "--open"])
+    assert result.exit_code == 2
+    assert "can't be empty" in result.output
+    assert opened == []

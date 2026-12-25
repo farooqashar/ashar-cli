@@ -8,7 +8,8 @@ from urllib.parse import quote, quote_plus
 import typer
 from rich.console import Console
 from rich.markup import escape
-from rich.table import Table
+
+from ashar_cli.links import print_links
 
 console = Console()
 
@@ -37,13 +38,13 @@ def trip(
 ) -> None:
     """Planning links for a trip to CITY."""
     dest = capitalize_words(city)
+    if not dest:
+        raise typer.BadParameter("can't be empty.", param_hint="city")
+    if not origin.strip():
+        raise typer.BadParameter("can't be empty.", param_hint="--from")
     links = trip_links(origin, dest)
 
-    table = Table(title=f"✈️  {escape(origin)} → {escape(dest)}", show_header=False)
-    table.add_column(style="bold")
-    table.add_column(style="cyan", overflow="fold")
-    for name, url in links.items():
-        table.add_row(name, url)
-    console.print(table)
+    console.print(f"✈️  [bold]{escape(origin)} → {escape(dest)}[/bold]\n")
+    print_links(console, links)
     if open_:
         webbrowser.open(links["Directions"])

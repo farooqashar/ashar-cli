@@ -11,6 +11,7 @@ from rich.markup import escape
 from rich.panel import Panel
 
 from ashar_cli.config import config_path, load_section, save_section
+from ashar_cli.links import print_links
 
 console = Console()
 
@@ -73,11 +74,10 @@ def commute(
     maps = commute_link(origin, dest)
     console.print(
         Panel.fit(
-            f"[bold]{escape(origin)}[/bold] → [bold]{escape(dest)}[/bold]\n\n"
-            f"Directions: [cyan]{maps}[/cyan]\n"
-            f"LIRR times: [cyan]{TRAINTIME}[/cyan]",
+            f"[bold]{escape(origin)}[/bold] → [bold]{escape(dest)}[/bold]",
             title="🚆 Commute",
         )
     )
+    print_links(console, {"Directions": maps, "LIRR times": TRAINTIME})
     if open_:
         webbrowser.open(maps)

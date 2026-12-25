@@ -6,6 +6,7 @@ import pytest
 from typer.testing import CliRunner
 
 import ashar_cli
+from ashar_cli.commands.commute import commute_link
 from ashar_cli.config import load_section
 from ashar_cli.main import app
 
@@ -145,3 +146,10 @@ def test_commute_names_are_shown_literally_not_as_markup(cfg):
     result = runner.invoke(app, ["commute", "--from", "A [/b]", "--to", "B"], terminal_width=200)
     assert result.exit_code == 0, result.output
     assert "A [/b] → B" in result.output
+
+
+def test_commute_link_is_not_wrapped_in_a_narrow_terminal(cfg, monkeypatch):
+    monkeypatch.setattr("ashar_cli.commands.commute.console.width", 40, raising=False)
+    result = runner.invoke(app, ["commute", "--from", "Huntington", "--to", "Penn Station"])
+    assert result.exit_code == 0, result.output
+    assert commute_link("Huntington", "Penn Station") in result.output
