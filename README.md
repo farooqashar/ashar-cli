@@ -5,15 +5,15 @@
 My personal command-line tool.
 
 ```bash
-pip install git+https://github.com/farooqashar/ashar-cli
-# or: uv tool install git+https://github.com/farooqashar/ashar-cli
-# or: pipx install git+https://github.com/farooqashar/ashar-cli
+pipx install "ashar-cli[tui]"
+# or: uv tool install "ashar-cli[tui]"
+# or, inside a virtual environment: pip install "ashar-cli[tui]"
 ashar --help
 ```
 
-`ashar tui` needs an extra: `pip install "ashar-cli[tui] @ git+https://github.com/farooqashar/ashar-cli"` (or `uv tool install "ashar-cli[tui] @ git+https://github.com/farooqashar/ashar-cli"` / `pipx install "ashar-cli[tui] @ git+https://github.com/farooqashar/ashar-cli"`).
+Needs Python 3.11 or newer. The `[tui]` extra is only for `ashar tui`; leave it off for just the commands.
 
-`ashar-cli` isn't on PyPI yet, so these install from GitHub. After the first release (see [Releasing](#releasing)) they can go back to `pip install ashar-cli` / `pip install "ashar-cli[tui]"`.
+For the latest unreleased version, install from GitHub: `pipx install "ashar-cli[tui] @ git+https://github.com/farooqashar/ashar-cli"`.
 
 ## Commands
 
