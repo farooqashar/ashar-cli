@@ -26,7 +26,12 @@ def test_version():
 def test_about():
     result = runner.invoke(app, ["about"])
     assert result.exit_code == 0
-    assert "https://ashar.vercel.app" in result.output
+    assert result.output.strip() == "Ashar Farooq · https://asharfarooq.xyz · github.com/farooqashar"
+
+
+def test_package_homepage():
+    urls = importlib.metadata.metadata("ashar-cli").get_all("Project-URL", [])
+    assert "Homepage, https://asharfarooq.xyz" in urls
 
 
 @pytest.fixture

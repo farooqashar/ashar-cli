@@ -15,7 +15,7 @@ dependencies = [
 tui = ["textual>=8"]
 
 [project.urls]
-Homepage = "https://ashar.vercel.app"
+Homepage = "https://asharfarooq.xyz"
 Repository = "https://github.com/farooqashar/ashar-cli"
 
 [project.scripts]
