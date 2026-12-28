@@ -38,7 +38,7 @@ def tui() -> None:
 @app.command()
 def about() -> None:
     """Who made this."""
-    typer.echo("Ashar Farooq · https://ashar.vercel.app · github.com/farooqashar")
+    typer.echo("Ashar Farooq · https://asharfarooq.xyz · github.com/farooqashar")
 
 
 def _version(value: bool) -> None:

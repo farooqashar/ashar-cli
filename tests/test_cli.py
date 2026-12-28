@@ -26,7 +26,7 @@ def test_version():
 def test_about():
     result = runner.invoke(app, ["about"])
     assert result.exit_code == 0
-    assert "https://ashar.vercel.app" in result.output
+    assert "https://asharfarooq.xyz" in result.output
 
 
 @pytest.fixture
